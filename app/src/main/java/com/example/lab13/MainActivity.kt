@@ -3,45 +3,30 @@ package com.example.lab13
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.lab13.ui.theme.Lab13Theme
+import androidx.compose.runtime.*
+import com.example.lab13.ui.lab13.LabMenu
+import com.example.lab13.ui.lab13.Exercise1_AnimatedVisibility
+import com.example.lab13.ui.lab13.Exercise2_AnimateColor
+import com.example.lab13.ui.lab13.Exercise3_SizePosition
+import com.example.lab13.ui.lab13.Exercise4_AnimatedContent
+import com.example.lab13.ui.lab13.ExerciseFinal_Combined
+import androidx.compose.material3.MaterialTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-            Lab13Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+            MaterialTheme {
+                var screen by remember { mutableStateOf(0) } // 0 = menu
+                when(screen) {
+                    0 -> LabMenu(onSelect = { screen = it })
+                    1 -> Exercise1_AnimatedVisibility(onBack = { screen = 0 })
+                    2 -> Exercise2_AnimateColor(onBack = { screen = 0 })
+                    3 -> Exercise3_SizePosition(onBack = { screen = 0 })
+                    4 -> Exercise4_AnimatedContent(onBack = { screen = 0 })
+                    5 -> ExerciseFinal_Combined(onBack = { screen = 0 })
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Lab13Theme {
-        Greeting("Android")
     }
 }
